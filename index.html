@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NG Bolos de Pote — Loja</title>
+
+  <!-- Fontes -->
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --rosa-claro: #FAD4D8;
+      --rosa-forte: #EB3C70;
+      --rosa-escuro: #D83A63;
+      --bege: #FFF1F2;
+      --text: #222;
+      --muted: #6b6b6b;
+      --shadow: 0 6px 18px rgba(216,58,99,0.12);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Poppins",sans-serif;
+      background:linear-gradient(180deg,#fff 0%,var(--bege) 100%);
+      color:var(--text);
+    }
+
+    /* ====== TOPO ====== */
+    .topbar{
+      position:sticky;top:0;z-index:100;
+      background:linear-gradient(90deg,rgba(255,255,255,0.9),rgba(250,212,216,0.6));
+      backdrop-filter:blur(6px);
+      display:flex;align-items:center;justify-content:space-between;
+      padding:12px 18px;box-shadow:0 2px 6px rgba(0,0,0,0.06);
+    }
+    .brand{display:flex;gap:10px;align-items:center}
+    .logo{
+      width:48px;height:48px;border-radius:12px;
+      background:var(--rosa-forte);color:#fff;
+      display:flex;align-items:center;justify-content:center;
+      font-family:"Baloo 2",cursive;font-weight:800;
+      box-shadow:var(--shadow);font-size:20px;
+    }
+    .brand h1{margin:0;font-size:16px}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    .cart-btn{
+      background:transparent;border:none;cursor:pointer;position:relative;
+    }
+    .cart-icon{
+      width:44px;height:44px;border-radius:12px;
+      background:linear-gradient(180deg,var(--rosa-forte),var(--rosa-escuro));
+      color:#fff;display:flex;align-items:center;justify-content:center;
+      font-size:22px;box-shadow:var(--shadow);
+    }
+    .cart-count{
+      position:absolute;top:6px;right:6px;background:#fff;color:var(--rosa-escuro);
+      border-radius:999px;padding:3px 7px;font-size:12px;font-weight:600;
+      box-shadow:0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    /* ====== CONTEÚDO ====== */
+    .container{max-width:1100px;margin:20px auto;padding:0 16px 80px;}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:16px;
+    }
+    .product{
+      background:#fff;border-radius:14px;padding:12px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.06);
+      display:flex;flex-direction:column;gap:8px;
+      transition:transform .14s ease;
+    }
+    .product:hover{transform:translateY(-5px);}
+    .product .img{
+      width:100%;height:160px;border-radius:10px;overflow:hidden;
+      background:linear-gradient(180deg,#fff,var(--rosa-claro));
+    }
+    .product img{width:100%;height:100%;object-fit:cover;}
+    .product h3{margin:0;font-family:"Baloo 2",cursive;font-size:16px;}
+    .product p.desc{margin:0;font-size:13px;color:var(--muted);min-height:36px;}
+    .price-row{display:flex;justify-content:space-between;align-items:center;}
+    .price{font-weight:700;color:var(--rosa-escuro);}
+    .obs{
+      width:100%;border-radius:10px;padding:8px;
+      border:1px solid #f0e2e4;font-size:13px;resize:none;min-height:46px;
+    }
+    .btn{
+      border:0;cursor:pointer;padding:10px;border-radius:10px;
+      font-weight:600;font-size:14px;width:100%;
+    }
+    .btn-add{background:linear-gradient(90deg,var(--rosa-forte),var(--rosa-escuro));color:#fff;}
+    .drawer{
+      position:fixed;right:20px;top:76px;width:320px;max-height:72vh;
+      background:#fff;border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,0.18);
+      padding:12px;overflow:auto;transition:transform .18s ease;z-index:200;
+    }
+    .drawer.hidden{transform:translateX(120%);}
+    .cart-item{display:flex;gap:10px;padding:8px;border:1px dashed #f7d6db;margin-bottom:8px;border-radius:10px;align-items:center;}
+    .cart-item img{width:64px;height:64px;border-radius:8px;object-fit:cover;}
+    .ci-body{flex:1;}
+    .remove-btn{
+      background:none;border:none;color:var(--rosa-escuro);
+      cursor:pointer;font-size:18px;transition:transform .2s;
+    }
+    .remove-btn:hover{transform:scale(1.2);}
+    .total{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid #f3d6db;font-weight:800;color:var(--rosa-escuro);}
+    footer{text-align:center;color:var(--muted);font-size:14px;margin:36px auto;}
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">NG</div>
+    <div>
+      <h1>NG Doces </h1>
+      <p>Produtos artezanal, feito a mão com amor💕! </p>
+    </div>
+  </div>
+
+  <button class="cart-btn" id="toggleCart">
+    <div class="cart-icon">🛒</div>
+    <div class="cart-count" id="cartCount">0</div>
+  </button>
+</header>
+
+<main class="container">
+  <h2 style="font-family:'Baloo 2',cursive;color:var(--rosa-escuro);margin:10px 0 18px;"></h2>
+  <div class="grid" id="productsGrid"></div>
+</main>
+
+<aside class="drawer hidden" id="drawer">
+  <h4>Seu pedido</h4>
+  <div id="cartItemsWrap"></div>
+  <div class="total"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
+  <button class="btn btn-add" id="finishOrder">Finalizar pedido pelo WhatsApp</button>
+</aside>
+
+<footer>
+  <p>Entrega em Bebedouro - SP • WhatsApp: (17) 99223-5936</p>
+</footer>
+
+<script>
+const whatsappNumber = "5517992235936";
+const storeName = "NG Bolos de Pote";
+
+const products = [
+  { id:"p1", name:"Ninho", price:10.00, img:"  ", desc:"Delicioso creme de leite Ninho." },
+  { id:"p2", name:"Chocolate", price:10.00, img:" https://mail.google.com/mail/u/1?ui=2&ik=08e1ff49a7&attid=0.3&permmsgid=msg-f:1846771812097609438&th=19a10d2db1484ede&view=fimg&fur=ip&permmsgid=msg-f:1846771812097609438&sz=s0-l75-ft&attbid=ANGjdJ_HCcAytS-we8uvJN5kwLm3ItN2UzXCXNHMKv3Yhw2uEAhSeLReozM0GuxWF1KxXri5S_k1S_fdjXHFgk6HXn6QWIpkujnGfg8Zrke9bkKGW7A9yRdmt0JmVVI&disp=emb&realattid=ii_mh3c66jf2&zw ", desc:"Chocolate cremoso e fofinho." },
+  { id:"p3", name:"Ninho com Chocolate", price:10.00, img:" https://mail.google.com/mail/u/1?ui=2&ik=08e1ff49a7&attid=0.1&permmsgid=msg-f:1846771812097609438&th=19a10d2db1484ede&view=fimg&fur=ip&permmsgid=msg-f:1846771812097609438&sz=s0-l75-ft&attbid=ANGjdJ_0sEsyh10qdPmBn6q3z_u0GqJG37-egZkArZWGtMibksJJgHw7853ri4qprtp7BHlVdV3UbCflVqi11soDd8U46Cs0JPLPFErf1O3j_NEdGq4A8Cn6q10fqJQ&disp=emb&realattid=ii_mh3c3rs90&zw ", desc:"Combinação perfeita de ninho e chocolate." },
+  { id:"p4", name:"Dois Amores", price:10.00, img:" https://mail.google.com/mail/u/1?ui=2&ik=08e1ff49a7&attid=0.2&permmsgid=msg-f:1846771812097609438&th=19a10d2db1484ede&view=fimg&fur=ip&permmsgid=msg-f:1846771812097609438&sz=s0-l75-ft&attbid=ANGjdJ_ARrzGAysui04ga7z3IWEwEmkujtbm1SMUBGjkI4bWnjJHRYhpnNS_vPUuZh17BX3c45vySz3cTIwLBI_eHjenv_KAiS9zcM0pRg0oONl2wXFCj-saEExrMEA&disp=emb&realattid=ii_mh3c5cio1&zw ", desc:"Metade chocolate, metade brigadeiro branco." },
+  { id:"p5", name:"Limão", price:10.00, img:"  ", desc:"Refrescante creme de limão com toque cítrico." },
+  { id:"p6", name:"Maracujá", price:10.00, img:"  ", desc:"Cremoso e azedinho na medida certa." },
+  { id:"p7", name:"Maracujá com Chocolate", price:10.00, img:"  ", desc:"Sabor equilibrado entre o doce e o cítrico." },
+  { id:"p8", name:" Bolo de pote de Morango", price:10.00, img:" https://mail.google.com/mail/u/1?ui=2&ik=08e1ff49a7&attid=0.4&permmsgid=msg-f:1846771812097609438&th=19a10d2db1484ede&view=fimg&fur=ip&permmsgid=msg-f:1846771812097609438&sz=s0-l75-ft&attbid=ANGjdJ8Qa8U8zKZhEIupZp8WVGGIgQt8FslG7xXTznuNvOcfq420GQ8ZKcfGaCdRsuUf8Ux9GIA0Bagw9FX7ng_CuqFVq_lN2uDhWZzYZC2IankIE1-BqdVs_3__L3A&disp=emb&realattid=ii_mh3c7gxg3&zw ", desc:"Delicioso creme de leite Ninho." },
+  { id:"p9", name:" Musse de Maracujá", price:6.00, img:"https://mail-attachment.googleusercontent.com/attachment/u/1/?ui=2&ik=08e1ff49a7&attid=0.4&permmsgid=msg-a:r3464345792475433377&th=19a106ee783bce79&view=att&disp=inline&realattid=19a106e3c23ae2828774&zw&saddbat=ANGjdJ_QuDLKxhW30KNWrcQQlHDfz1mp6GEC62WkxEVR6NKYnPhXIABFOM-SxiuJa5BipLBGn-5xovLE6He6V-4xUUnwzNGjZvXjsZt1YK_l1C41xneIX-e0uUi7PxON_B76c83yasr8oZv06e8CuB6t3WbzQLUHzBKG0wMd5l6TXyt8gfvszRXOaWwIKpmaVkb7ITLv-qJcMjBOhtHtyFIEjwLlSlQR5_feWG6tLWLl7xbhxwWsoezEIjpn3WLh0aJ8-_3h2xMK_ORqqc38oCQl85661SBTNCT01n-y9NW0EY78oxw_V3oMSfeM8nm2q7vV4ha3u3A976NfijWxmvtlYEdP4yZ3_8g0oJ2pMaXxHvknkg8iY6A49DUT3ZusXn2KDOY5RfksOsEJ3JvhZguZto36wzmlyQXBBjq5lXreCxg7QsfQ_xwCOD3d0HrT2s4ILRd84iY6PMiJ9OpNS3DJSOqjqyCCzaXM442Xib-wakCCp0E1iYcLeLFgC_Gz_xv3FbPam3t_7aKcK2DrU0_1-MNwkoreUFkZwo0BrgHoG_2VNrEgfwzyljYRcIfZpl4k6JMixQWjsvs3r8tMI9N2QAq-x0cr6fkIjJ8HJlBXK0qGAMHtmYJ4MVc256LCllnhqR2hAMr4Jga_Rm1AXVNzu1fqzdis9WUoorCbrcfOQJX54_mnh4qB5Dq5PjnEEqaXQcNp6fCFYw1KstJmrRD-vEGPRXEsxP2ElW0ZHKYOecFmuDLeJ6E2dq8PU4u-UcEQcnafDu-0kxODC4-QWbk0F_S1TsD1dPNnQD5NYRZk0BZ5f8nXab18_kCrucm0dvy6QfSngy5QcwDQqMUcmyNBLY6NechqKDkBKEJoG23yU8bsDT0wfnYhHpd17QczV1GtrXebseiUOAhTYb0hcmpjgIQBBhY84HJ0SxLZ_Sp5w0DoyiCDg0FPXT8jm28PXHUVl9z0w5h0SAik7GxyJeO_eK4B0dtk5FeU9My_7VveNruCiBFcIjfji0yJpY2mkHrwbKmJSYgiTUddN0bJjZIky0dDiZYW_wA4eH8lScVHR5sSNUhEw8AOV8VyKFY", desc:"Sabor equilibrado entre o doce e o cítrico." },
+  { id:"p10", name:" Musse de Limão", price:6.00, img:"https://mail.google.com/mail/u/1?ui=2&ik=08e1ff49a7&attid=0.1&permmsgid=msg-a:r1258943030079614047&th=19a10befc789c02f&view=fimg&fur=ip&permmsgid=msg-a:r1258943030079614047&sz=s0-l75-ft&attbid=ANGjdJ-Rsp60_qyC3FrVN1mf9yQski6NA_zft6mTgVr4DvYStTvDWetwiKE9cQej1e-jwlv8DwMB4bpX6-a0mRGo3hwlcHVwqFWSn21n__udilU_g-SVWzao4kmQ46o&disp=emb&realattid=ii_mh3bblct0&zw ", desc:"Sabor equilibrado entre o doce e o cítrico." },
+  { id:"p11", name:" Musse de Morango", price:6.00, img:" https://mail.google.com/mail/u/1?ui=2&ik=08e1ff49a7&attid=0.4&permmsgid=msg-a:r1258943030079614047&th=19a10befc789c02f&view=fimg&fur=ip&permmsgid=msg-a:r1258943030079614047&sz=s0-l75-ft&attbid=ANGjdJ9SHgVTX8Vwo-pwSLNC8txWvY24lU1Qird30nvaiqzUiNx6I1l1dpyBIOYJ4UNGiDzKa19I0Ts06jeqhKfLFNuiySTkA8A5xmEI9cTVNIM-4ltHd4Ckd-7TWw4&disp=emb&realattid=ii_mh3bfwtc3&zw", desc:"Sabor equilibrado entre o doce e o cítrico." },
+  { id:"p12", name:" Musse de Uva", price:6.00, img:"https://mail.google.com/mail/u/1?ui=2&ik=08e1ff49a7&attid=0.3&permmsgid=msg-a:r1258943030079614047&th=19a10befc789c02f&view=fimg&fur=ip&permmsgid=msg-a:r1258943030079614047&sz=s0-l75-ft&attbid=ANGjdJ9itPgJUyA-E49p_puev2SdMfMDbhAnovvU-DRQ2GwReUTkG3CQ-z0z1-1X_AO0UxH815G5Vy42CbLpkTU0oYZlzKQyfy_-PEvQUiguYge8eP_3Abo77TRmdH0&disp=emb&realattid=ii_mh3bf2ai2&zw ", desc:"Sabor equilibrado entre o doce e o cítrico." },
+  { id:"p13", name:" Musse de chocolate", price:6.00, img:"https://mail.google.com/mail/u/1?ui=2&ik=08e1ff49a7&attid=0.2&permmsgid=msg-a:r1258943030079614047&th=19a10befc789c02f&view=fimg&fur=ip&permmsgid=msg-a:r1258943030079614047&sz=s0-l75-ft&attbid=ANGjdJ_fqxtvZ5an0Zf2xIT_mj_mIBtXoEuAFT-dz-CQ8sdhXCXroJ8KBpY3sT8idQzZAZJ75IoDytKpWKSpQYgB2vrperARB5vYsn-0brY0uZq7AfmRlcUkSMrmono&disp=emb&realattid=ii_mh3bcus41&zw ", desc:"Sabor equilibrado entre o doce e o cítrico." }
+];
+
+
+
+const cart = {};
+function formatMoney(v){ return "R$ "+v.toFixed(2).replace(".",","); }
+
+const productsGrid = document.getElementById("productsGrid");
+function renderProducts(){
+  productsGrid.innerHTML = "";
+  products.forEach(p=>{
+    const card = document.createElement("article");
+    card.className="product";
+    card.innerHTML=`
+      <div class="img"><img src="${p.img}" alt="${p.name}"></div>
+      <h3>${p.name}</h3>
+      <p class="desc">${p.desc}</p>
+      <div class="price-row"><div class="price">${formatMoney(p.price)}</div><div style="font-size:12px;color:var(--muted)">Unidade</div></div>
+      <textarea class="obs" placeholder="Observação (ex.: sem granulado, menos doce...)"></textarea>
+      <button class="btn btn-add">Adicionar ao carrinho</button>
+    `;
+    const btn=card.querySelector(".btn-add");
+    const obs=card.querySelector(".obs");
+    btn.onclick=()=>{addToCart(p,obs.value.trim());obs.value="";btn.textContent="Adicionado ✓";setTimeout(()=>btn.textContent="Adicionar ao carrinho",1200);}
+    productsGrid.appendChild(card);
+  });
+}
+
+function addToCart(product,obs){
+  if(!cart[product.id]) cart[product.id]={...product,qty:1,obs:obs||""};
+  else cart[product.id].qty+=1;
+  updateCartUI();
+}
+
+const cartCountEl=document.getElementById("cartCount");
+const drawer=document.getElementById("drawer");
+const cartItemsWrap=document.getElementById("cartItemsWrap");
+const cartTotalEl=document.getElementById("cartTotal");
+
+function removeFromCart(id){
+  delete cart[id];
+  updateCartUI();
+}
+
+function updateCartUI(){
+  const items=Object.values(cart);
+  const totalQty=items.reduce((s,i)=>s+i.qty,0);
+  const totalPrice=items.reduce((s,i)=>s+i.qty*i.price,0);
+  cartCountEl.textContent=totalQty;
+  cartItemsWrap.innerHTML="";
+  if(!items.length){cartItemsWrap.innerHTML="<p style='color:var(--muted);font-size:14px;'>Seu carrinho está vazio.</p>";}
+  else items.forEach(it=>{
+    const node=document.createElement("div");
+    node.className="cart-item";
+    node.innerHTML=`
+      <img src="${it.img}" alt="">
+      <div class="ci-body">
+        <h5 style="margin:0;font-family:'Baloo 2',cursive;">${it.name}</h5>
+        <p>${formatMoney(it.price)} • ${it.qty} un.</p>
+        ${it.obs ? `<p style='font-size:12px;color:var(--muted);margin:2px 0;'>Obs: ${it.obs}</p>` : ""}
+      </div>
+      <button class="remove-btn" title="Remover" onclick="removeFromCart('${it.id}')">🗑️</button>
+    `;
+    cartItemsWrap.appendChild(node);
+  });
+  cartTotalEl.textContent=formatMoney(totalPrice);
+}
+
+document.getElementById("toggleCart").onclick=()=>drawer.classList.toggle("hidden");
+
+document.getElementById("finishOrder").onclick=()=>{
+  const items=Object.values(cart);
+  if(!items.length)return alert("Carrinho vazio!");
+  let msg=`Olá! Gostaria de fazer um pedido da *${storeName}*:%0A%0A`;
+  let total=0;
+  items.forEach((it,i)=>{msg+=`${i+1}) ${it.name} - ${it.qty} un. - ${formatMoney(it.price)}%0A`;if(it.obs)msg+=` Obs: ${it.obs}%0A`;total+=it.qty*it.price;});
+  msg+=`%0A*Total:* ${formatMoney(total)}%0A%0A`;
+  msg+=`Nome:%0AEndereço:%0AReferência:%0ATelefone:%0A`;
+  window.open(`https://wa.me/${whatsappNumber}?text=${msg}`,"_blank");
+};
+
+renderProducts();
+updateCartUI();
+</script>
+</body>
+</html>
